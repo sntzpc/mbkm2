@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Program Magang S1 MILL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Program Magang S1 MILL</h1>
+            <p>Monitoring Kegiatan Magang</p>
+        </div>
+        <div class="modal" id="userInfoModal">
+            <div class="modal-content">
+                <span class="close">×</span>
+                <h2>Informasi Peserta</h2>
+                <div class="form-group">
+                    <label for="menteeName">Nama Mentee:</label>
+                    <input id="menteeName" required="" type="text" />
+                </div>
+                <div class="form-group">
+                    <label for="mentorName">Nama Mentor:</label>
+                    <input id="mentorName" required="" type="text" />
+                </div>
+                <button id="saveUserInfo">Simpan</button>
+            </div>
+        </div>
+        <div class="tabs">
+            <div class="tab active" data-tab="pengolahan">Pengolahan TBS</div>
+            <div class="tab" data-tab="history">History</div>
+            <div class="tab" data-tab="settings">Pengaturan</div>
+        </div>
+        <div class="tab-content active" id="pengolahan">
+            <h2>Laporan Pengolahan TBS</h2>
+            <div class="form-group">
+                <label for="mill">Mill:</label>
+                <input id="mill" list="millList" type="text" />
+                <datalist id="millList">
+                    <option value="SRIE">
+                    <option value="KRAI">
+                    <option value="BAMI">
+                    <option value="TOLI">
+                    </option>
+                    </option>
+                    </option>
+                    </option>
+                </datalist>
+            </div>
+            <div class="form-group">
+                <label for="dept">Dept.:</label>
+                <select id="dept">
+                    <option value="">Pilih Dept.</option>
+                    <option value="Overhead">Overhead</option>
+                    <option value="Proses">Proses</option>
+                    <option value="Laboratorium">Laboratorium</option>
+                    <option value="WB dan Grading">WB dan Grading</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="stasiun">Stasiun:</label>
+                <select id="stasiun">
+                    <option value="">Pilih Stasiun</option>
+                    <option value="Loading Ramp">Loading Ramp</option>
+                    <option value="Stasiun Sterilizer">Stasiun Sterilizer</option>
+                    <option value="Area Tippler">Area Tippler</option>
+                    <option value="Stasiun Press">Stasiun Press</option>
+                    <option value="Stasiun Kernel Recovery">Stasiun Kernel Recovery</option>
+                    <option value="Stasiun Clarification">Stasiun Clarification</option>
+                    <option value="Stasiun Boiler">Stasiun Boiler</option>
+                    <option value="Stasiun Power Plant">Stasiun Power Plant</option>
+                    <option value="Water Treatment Plant">Water Treatment Plant</option>
+                    <option value="Effluent Treatment Plant">Effluent Treatment Plant</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="tanggal">Tanggal:</label>
+                <input id="tanggal" type="date" />
+            </div>
+            <div class="form-group">
+                <label for="pekerjaan">Pekerjaan:</label>
+                <input id="pekerjaan" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="rencanaKerja">Rencana Kerja:</label>
+                <input id="rencanaKerja" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="hasilKerja">Hasil Kerja:</label>
+                <input id="hasilKerja" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="tenagaKerja">Tenaga Kerja:</label>
+                <input id="tenagaKerja" min="0" type="number" />
+            </div>
+            <div class="form-group">
+                <label>Bahan:</label>
+                <div id="bahanContainer">
+                </div>
+                <button class="add-btn" id="addBahan" type="button">+ Bahan</button>
+            </div>
+            <div class="form-group">
+                <label for="keterangan">Keterangan:</label>
+                <textarea id="keterangan"></textarea>
+            </div>
+            <div class="button-group">
+                <button id="savePengolahan">Simpan</button>
+                <button id="generatePengolahanWA">Generate WA</button>
+                <button id="resetPengolahanForm">Reset</button>
+            </div>
+            <div class="report-preview" id="pengolahanReportPreview" style="display: none;"></div>
+        </div>
+        <div class="tab-content" id="history">
+            <h2>History Laporan</h2>
+            <div class="button-group">
+                <button id="exportData">Export</button>
+                <button id="importData">Import</button>
+                <input accept=".xlsx,.xls" id="fileInput" style="display: none;" type="file" />
+                <button class="secondary" id="syncData">Sync</button>
+                <button class="danger" id="deleteAllData">Delete</button>
+            </div>
+            <div class="sync-status" id="syncStatus"></div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-title">Total Laporan</div>
+                    <div class="stat-value" id="totalReports">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Pengolahan TBS</div>
+                    <div class="stat-value" id="totalPengolahan">0</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="filterDate">Filter Tanggal:</label>
+                <input id="filterDate" type="date" />
+                <button id="applyFilter">Terapkan Filter</button>
+                <button id="clearFilter">Hapus Filter</button>
+            </div>
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Mill</th>
+                        <th>Dept.</th>
+                        <th>Stasiun</th>
+                        <th>Pekerjaan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div class="tab-content" id="settings">
+            <h2>Pengaturan Aplikasi</h2>
+            <div class="form-group">
+                <h3>Informasi Pengguna</h3>
+                <p>Mentee: <span id="currentMentee">-</span></p>
+                <p>Mentor: <span id="currentMentor">-</span></p>
+                <button id="editUserInfo">Edit Informasi Pengguna</button>
+            </div>
+            <div class="form-group">
+                <h3>Reset Aplikasi</h3>
+                <p>Hapus semua data termasuk laporan dan pengaturan</p>
+                <button class="danger" id="resetApp">Reset Aplikasi</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
